@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T18:44:26.810Z",
+  "at": "2026-12-16T18:47:23.144Z",
   "ok": true,
   "results": [
     {
@@ -80,7 +80,7 @@
     {
       "name": "online: Release v1.0.0 资产",
       "status": "PASS",
-      "detail": "v1.0.0: contact-sheet.jpg(0.6MB), pelican-test.mp4(87.0MB), pelican-test.wav(26.3MB), verify.txt(0.0MB)"
+      "detail": "v1.0.0: contact-sheet.jpg(0.6MB), pelican-test.html(0.1MB), pelican-test.mp4(87.0MB), pelican-test.wav(26.3MB), verify.txt(0.0MB)"
     }
   ]
 }
