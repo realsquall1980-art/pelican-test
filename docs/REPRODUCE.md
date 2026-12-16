@@ -39,6 +39,13 @@ node tools/verify.mjs
 /usr/bin/python3 tools/sheet.py docs/screenshots out/contact-sheet.jpg 5 384
 ```
 
+打包单文件离线预览（可选，需要 esbuild devDependency）：
+
+```bash
+npm install --include=dev
+node tools/bundle.mjs          # → pelican-test.html（89 KB，双击即开，file:// 可用）
+```
+
 任意时间点抽帧自检（开发用）：
 
 ```bash

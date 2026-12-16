@@ -4,7 +4,7 @@
 全片 **137 秒**（2 分 17 秒），**20 个版块 × 6 秒**（120 BPM 下每块 3 小节 = 12 拍），
 所有画面与配乐 **由代码逐帧生成** —— 没有一张图片、没有一段音频素材、没有第三方库。
 
-- 浏览器预览（实时播放、可拖动、可逐帧导出）：`index.html`
+- 浏览器预览（实时播放、可拖动、可逐帧导出）：`index.html`（需 http 服务）· 单文件离线版 `pelican-test.html`（直接双击，file:// 可用）
   · 在线版（GitHub Pages，**待一次点击启用**：仓库 Settings → Pages → Deploy from a branch → `main` / `(root)` → Save）：<https://realsquall1980-art.github.io/pelican-test/>
 - 成片 MP4：`out/pelican-test.mp4`（1920×1080 · 30fps · H.264 + AAC）· Release 直链：<https://github.com/realsquall1980-art/pelican-test/releases/download/v1.0.0/pelican-test.mp4>
 - 配乐 WAV（纯代码合成，120 BPM，D 大调主题）：`audio/pelican-test.wav`
@@ -102,6 +102,8 @@ THIRD_PARTY_NOTICES.md
 # 1) 浏览器预览（ES module 需要通过 http 服务打开）
 python3 -m http.server 8000
 #   → http://localhost:8000/index.html
+#   或者直接双击仓库根目录的 pelican-test.html（单文件离线版，file:// 可用；
+#   声音读取同目录的 audio/pelican-test.wav，缺失时静音但画面照常）
 #   空格 = 播放/暂停；←/→ = 逐秒；拖动进度条；?t=42 直接跳到第 42 秒；?autoplay=1 自动播放
 #   （把 GitHub Pages 设为 main 分支根目录后，也可直接在线看）
 
@@ -114,9 +116,10 @@ node audio/score.mjs                       # → audio/pelican-test.wav（137.0 
 # 4) 合成 MP4（约 40 秒）
 bash tools/encode.sh                       # → out/pelican-test.mp4
 
-# 5) 验证 + 接触表
+# 5) 验证 + 接触表 + 单文件版
 node tools/verify.mjs                      # 视频/音频/帧/确定性/文案/文档链接
 /usr/bin/python3 tools/sheet.py docs/screenshots out/contact-sheet.jpg 5 384
+node tools/bundle.mjs                      # → pelican-test.html（单文件离线版；需 npm install --include=dev）
 ```
 
 > 说明：`python3` 需带 `playwright` 与 `Pillow`（本机用的是 `/usr/bin/python3`）。

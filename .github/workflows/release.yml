@@ -19,7 +19,7 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
           NOTES="docs/RELEASE_NOTES_${TAG}.md"
           if [ -f "$NOTES" ]; then
-            gh release create "$TAG" out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg out/verify.txt               --title "《鹈鹕测试》The Pelican Test ${TAG}" --notes-file "$NOTES" ||             gh release upload "$TAG" out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg out/verify.txt --clobber
+            gh release create "$TAG" out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg out/verify.txt pelican-test.html               --title "《鹈鹕测试》The Pelican Test ${TAG}" --notes-file "$NOTES" ||             gh release upload "$TAG" out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg out/verify.txt pelican-test.html --clobber
           else
-            gh release create "$TAG" out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg out/verify.txt               --title "The Pelican Test ${TAG}" --generate-notes
+            gh release create "$TAG" out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg out/verify.txt pelican-test.html               --title "The Pelican Test ${TAG}" --generate-notes
           fi

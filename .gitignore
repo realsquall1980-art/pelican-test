@@ -5,3 +5,4 @@ out/verify/
 out/shots/
 *.log
 .DS_Store
+out/bundle.js

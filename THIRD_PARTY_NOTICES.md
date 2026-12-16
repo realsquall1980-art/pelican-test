@@ -8,6 +8,8 @@
 - 无外部图片 / 音频 / 视频 / 数据文件：所有画面由代码按 `t` 计算绘制，配乐由 `audio/score.mjs` 数值合成。
 - 字体使用操作系统自带字体（macOS 的 Songti SC / Kaiti SC / PingFang SC 等），仓库不分发字体文件。
 - 未使用 p5.js、p5.brush 或其它开源库，因此没有需要随附的第三方许可声明。
+- 唯一的开发期依赖：**esbuild**（MIT，devDependency）——仅用于 `tools/bundle.mjs` 把预览页打成单文件 `pelican-test.html`；
+  运行时不加载、不依赖它。
 
 ## 参考阅读（只借鉴做法，不复制）
 

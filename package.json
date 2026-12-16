@@ -10,6 +10,10 @@
     "frames": "/usr/bin/python3 tools/render_frames.py",
     "encode": "bash tools/encode.sh",
     "sheet": "/usr/bin/python3 tools/sheet.py docs/screenshots out/contact-sheet.jpg 5 384",
-    "verify": "node tools/verify.mjs"
+    "verify": "node tools/verify.mjs",
+    "bundle": "node tools/bundle.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
