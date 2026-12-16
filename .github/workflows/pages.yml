@@ -1,8 +1,8 @@
 name: pages
 
+# 手动触发：仓库 Settings → Pages 选 "GitHub Actions" 后，在这里点 Run workflow 即可发布。
+# （也可在 Settings → Pages 直接选 "Deploy from a branch: main / (root)"，那样不需要本工作流。）
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,8 +24,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

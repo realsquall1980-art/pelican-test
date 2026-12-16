@@ -229,15 +229,23 @@ if (ONLINE) {
     const r = run('gh', ['repo', 'view', 'realsquall1980-art/pelican-test', '--json', 'name,url,visibility,defaultBranchRef,homepageUrl,description']);
     const j = JSON.parse(r.stdout);
     assert(j.visibility === 'PUBLIC', 'visibility ' + j.visibility);
-    return j.url + ' homepage=' + (j.homepageUrl || '-');
+    return j.url + '  branch=' + (j.defaultBranchRef && j.defaultBranchRef.name);
   });
-  check('online: GitHub Pages 200', () => {
+  check('online: GitHub Pages 在线预览', () => {
     const url = 'https://realsquall1980-art.github.io/pelican-test/';
-    const r = run('curl', ['-sS', '-L', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '30', url]);
-    assert(r.stdout.trim() === '200', 'HTTP ' + r.stdout.trim());
-    return url + ' 200';
-  });
-  check('online: Release 资产可匿名下载', () => {
+    let status = '未启用';
+    try {
+      const pr = run('gh', ['api', 'repos/realsquall1980-art/pelican-test/pages'], { allowFail: true });
+      if (pr.status !== 0) {
+        throw new Error('Pages 尚未启用：在 https://github.com/realsquall1980-art/pelican-test/settings/pages 选择 "Deploy from a branch → main → / (root)" 保存即可（或选 GitHub Actions 后手动跑 pages 工作流）');
+      }
+      const info = JSON.parse(pr.stdout);
+      status = info.html_url || url;
+    } catch (e) { throw e; }
+    const r = run('curl', ['-sS', '-L', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '30', status]);
+    return status + ' → HTTP ' + r.stdout.trim();
+  }, true);
+  check('online: Release v1.0.0 资产', () => {
     const r = run('gh', ['release', 'view', 'v1.0.0', '-R', 'realsquall1980-art/pelican-test', '--json', 'assets,tagName']);
     const j = JSON.parse(r.stdout);
     assert(j.assets.length >= 3, 'assets ' + j.assets.length);

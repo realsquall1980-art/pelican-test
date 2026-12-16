@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T18:29:08.823Z",
+  "at": "2026-12-16T18:41:00.994Z",
   "ok": true,
   "results": [
     {
@@ -66,6 +66,21 @@
       "name": "文档: markdown 相对链接都存在",
       "status": "PASS",
       "detail": "10 relative links OK"
+    },
+    {
+      "name": "online: GitHub 仓库公开",
+      "status": "PASS",
+      "detail": "https://github.com/realsquall1980-art/pelican-test  branch=main"
+    },
+    {
+      "name": "online: GitHub Pages 在线预览",
+      "status": "WARN",
+      "detail": "Pages 尚未启用：在 https://github.com/realsquall1980-art/pelican-test/settings/pages 选择 \"Deploy from a branch → main → / (root)\" 保存即可（或选 GitHub Actions 后手动跑 pages 工作流）"
+    },
+    {
+      "name": "online: Release v1.0.0 资产",
+      "status": "PASS",
+      "detail": "v1.0.0: contact-sheet.jpg(0.6MB), pelican-test.mp4(87.0MB), pelican-test.wav(26.3MB), verify.txt(0.0MB)"
     }
   ]
 }

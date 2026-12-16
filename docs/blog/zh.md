@@ -144,7 +144,7 @@
 
 ## 8. 验证（可复算）
 
-`node tools/verify.mjs` 一把跑完（结果写入 `out/verify.txt` / `.json`）：
+`node tools/verify.mjs --online` 一把跑完 16 项（15 PASS / 1 WARN，结果写入 `out/verify.txt` / `.json`）：
 
 - MP4：**h264 / 1920×1080 / 30 fps / yuv420p / 4110 帧 / aac 48 kHz 立体声 / 137.0 s**，全片 `ffmpeg -f null` 解码无错；
 - 音频：−16.3 LUFS、−0.5 dBTP、0 削波，WAV 137.0 s / 48 kHz / 16-bit / stereo；
@@ -153,7 +153,7 @@
 - 确定性：同一 `t` 渲染两次，**三帧的 SHA-256 完全一致**；
 - 源码卫生：0 URL / 0 `Math.random` / 0 裸 import / 0 网络 API；20 组中文 + 20 组英文字幕 + 水印 + 片名；
 - 文档：全部相对链接存在；20 份美术简报齐全；
-- 线上（`--online`）：仓库公开、Pages 200、Release 资产可匿名下载。
+- 线上（`--online`）：仓库公开（PASS）、Release v1.0.0 四个资产已上传（PASS）、GitHub Pages 待启用（WARN，需管理员点一次 Settings → Pages）。
 
 ## 9. 版权与致谢
 

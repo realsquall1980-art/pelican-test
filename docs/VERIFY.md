@@ -59,17 +59,32 @@ TOTAL 13  PASS 13  FAIL 0  WARN 0
 - 30fps 下故障版块的横向切片有帧间跳动——风格所需；镜头推近本身是连续的；
 - 画面中文字体依赖系统 Songti SC 等（macOS 自带）；Linux 上会回退字形但不会缺字。
 
-## 4. 线上检查（`--online`）
+## 4. 线上检查（`--online`，最后运行 2026-12-16，11.2 s）
 
-| 检查 | 结果 |
-|---|---|
-| GitHub 仓库公开 | `realsquall1980-art/pelican-test`，visibility=PUBLIC |
-| GitHub Pages | <https://realsquall1980-art.github.io/pelican-test/> → HTTP 200 |
-| Release v1.0.0 资产 | 匿名可下载，见仓库 Releases 页 |
+```
+[PASS] online: GitHub 仓库公开 — https://github.com/realsquall1980-art/pelican-test  branch=main
+[WARN] online: GitHub Pages 在线预览 — Pages 尚未启用：在 https://github.com/realsquall1980-art/pelican-test/settings/pages 选择 "Deploy from a branch → main → / (root)" 保存即可（或选 GitHub Actions 后手动跑 pages 工作流）
+[PASS] online: Release v1.0.0 资产 — v1.0.0: contact-sheet.jpg(0.6MB), pelican-test.mp4(87.0MB), pelican-test.wav(26.3MB), verify.txt(0.0MB)
 
-`--online` 的三项输出会追加写入 `out/verify.txt`。仓库的 GitHub Actions 工作流 `.github/workflows/verify.yml` 每次 push 运行 `node tools/verify.mjs --ci`（跳过需要本地 `out/frames/` 与 Playwright 的两项，其余 11 项全 PASS）。
+TOTAL 16  PASS 15  FAIL 0  WARN 1
+```
+
+- 仓库公开：`realsquall1980-art/pelican-test`（GitHub REST：`visibility=public`），默认分支 `main`。
+- Release v1.0.0 四个资产已上传（由 `.github/workflows/release.yml` 在 tag push 时用 Actions 的
+  `GITHUB_TOKEN` 创建；本机细粒度 PAT 没有 `contents: write`，所以这一步交给工作流完成）：
+  <https://github.com/realsquall1980-art/pelican-test/releases/tag/v1.0.0>
+  - `pelican-test.mp4` 86,980,950 B · SHA-256 `4e841c47ae17535bc8f1b42288fa541ccac3a672f125424d1b89dacc725cc7f0`（与本地一致）
+  - `pelican-test.wav` 26,304,044 B · SHA-256 `a8daeffab23f3be65a4fc46fd7406df45a680416f3654df3dfab2f208f271a68`
+  - `contact-sheet.jpg`、`verify.txt`
+- GitHub Actions：`verify` 工作流（`node tools/verify.mjs --ci`，11 项）在 `main` 上 **success**（59 s）；
+  `release` 工作流在 `v1.0.0` tag 上 **success**（18 s）。
+- **WARN：GitHub Pages 未启用。** 本机 gh 凭据是细粒度 PAT，GitHub 的 Pages API 不支持细粒度 token，
+  Actions 的 `GITHUB_TOKEN` 也无法创建 Pages 站点（`Resource not accessible by integration`）。
+  需要仓库管理员在网页上点一次：`Settings → Pages → Deploy from a branch: main / (root) → Save`
+  （之后 `https://realsquall1980-art.github.io/pelican-test/` 即可打开；`.github/workflows/pages.yml` 为手动触发备用）。
+  除此之外，预览页可在本地 `python3 -m http.server 8000` 打开 `index.html`。
 
 ## 5. 版本与哈希
 
-- Tag：`v1.0.0`
+- Tag：`v1.0.0`（指向最终提交）
 - 成片 SHA-256 与各交付件哈希写在 Release 说明里（`sha256sum out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg`）。

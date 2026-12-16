@@ -1,4 +1,4 @@
-《鹈鹕测试》verify — 2026-12-16T18:29:08.822Z  (8.5 s)
+《鹈鹕测试》verify — 2026-12-16T18:41:00.990Z  (11.2 s)
 
 [PASS] artifacts: 交付文件齐全 — 28 files + 20 briefs OK
 [PASS] mp4: 1920×1080 · 30fps · h264/yuv420p · aac 48k stereo · 137.0s — dur=137s size=86980950B v=High aac@48000Hz/2ch
@@ -13,5 +13,8 @@
 [PASS] 时间轴: 5 + 20×6 + 12 = 137 s；120 BPM 下每块 3 小节 — intro 0–5, eras 5–125 (20 × 6 s), outro 125–137
 [PASS] 许可证/合规文件: 无第三方代码声明 + 参考仓库未 fork — LICENSE=MIT, THIRD_PARTY_NOTICES 说明参考方式
 [PASS] 文档: markdown 相对链接都存在 — 10 relative links OK
+[PASS] online: GitHub 仓库公开 — https://github.com/realsquall1980-art/pelican-test  branch=main
+[WARN] online: GitHub Pages 在线预览 — Pages 尚未启用：在 https://github.com/realsquall1980-art/pelican-test/settings/pages 选择 "Deploy from a branch → main → / (root)" 保存即可（或选 GitHub Actions 后手动跑 pages 工作流）
+[PASS] online: Release v1.0.0 资产 — v1.0.0: contact-sheet.jpg(0.6MB), pelican-test.mp4(87.0MB), pelican-test.wav(26.3MB), verify.txt(0.0MB)
 
-TOTAL 13  PASS 13  FAIL 0  WARN 0
+TOTAL 16  PASS 15  FAIL 0  WARN 1

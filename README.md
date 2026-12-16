@@ -4,8 +4,9 @@
 全片 **137 秒**（2 分 17 秒），**20 个版块 × 6 秒**（120 BPM 下每块 3 小节 = 12 拍），
 所有画面与配乐 **由代码逐帧生成** —— 没有一张图片、没有一段音频素材、没有第三方库。
 
-- 浏览器预览（实时播放、可拖动、可逐帧导出）：`index.html` · 在线版 <https://realsquall1980-art.github.io/pelican-test/>
-- 成片 MP4：`out/pelican-test.mp4`（1920×1080 · 30fps · H.264 + AAC）· 亦见 [Releases](https://github.com/realsquall1980-art/pelican-test/releases/latest)
+- 浏览器预览（实时播放、可拖动、可逐帧导出）：`index.html`
+  · 在线版（GitHub Pages，**待一次点击启用**：仓库 Settings → Pages → Deploy from a branch → `main` / `(root)` → Save）：<https://realsquall1980-art.github.io/pelican-test/>
+- 成片 MP4：`out/pelican-test.mp4`（1920×1080 · 30fps · H.264 + AAC）· Release 直链：<https://github.com/realsquall1980-art/pelican-test/releases/download/v1.0.0/pelican-test.mp4>
 - 配乐 WAV（纯代码合成，120 BPM，D 大调主题）：`audio/pelican-test.wav`
 - 接触表：[out/contact-sheet.jpg](out/contact-sheet.jpg) · 关键帧：`docs/screenshots/`
 - 文档：[docs/DESIGN.md](docs/DESIGN.md)（设计说明）· [docs/REPRODUCE.md](docs/REPRODUCE.md)（复现）·
