@@ -64,7 +64,7 @@ TOTAL 13  PASS 13  FAIL 0  WARN 0
 ```
 [PASS] online: GitHub 仓库公开 — https://github.com/realsquall1980-art/pelican-test  branch=main
 [WARN] online: GitHub Pages 在线预览 — Pages 尚未启用：在 https://github.com/realsquall1980-art/pelican-test/settings/pages 选择 "Deploy from a branch → main → / (root)" 保存即可（或选 GitHub Actions 后手动跑 pages 工作流）
-[PASS] online: Release v1.0.0 资产 — v1.0.0: contact-sheet.jpg(0.6MB), pelican-test.mp4(87.0MB), pelican-test.wav(26.3MB), verify.txt(0.0MB)
+[PASS] online: Release v1.0.0 资产 — v1.0.0: contact-sheet.jpg(0.6MB), pelican-test.html(0.1MB), pelican-test.mp4(87.0MB), pelican-test.wav(26.3MB), verify.txt(0.0MB)
 
 TOTAL 16  PASS 15  FAIL 0  WARN 1
 ```
@@ -75,7 +75,7 @@ TOTAL 16  PASS 15  FAIL 0  WARN 1
   <https://github.com/realsquall1980-art/pelican-test/releases/tag/v1.0.0>
   - `pelican-test.mp4` 86,980,950 B · SHA-256 `4e841c47ae17535bc8f1b42288fa541ccac3a672f125424d1b89dacc725cc7f0`（与本地一致）
   - `pelican-test.wav` 26,304,044 B · SHA-256 `a8daeffab23f3be65a4fc46fd7406df45a680416f3654df3dfab2f208f271a68`
-  - `contact-sheet.jpg`、`verify.txt`
+  - `contact-sheet.jpg`、`pelican-test.html`（单文件离线预览，91 KB）、`verify.txt`
 - GitHub Actions：`verify` 工作流（`node tools/verify.mjs --ci`，11 项）在 `main` 上 **success**（59 s）；
   `release` 工作流在 `v1.0.0` tag 上 **success**（18 s）。
 - **WARN：GitHub Pages 未启用。** 本机 gh 凭据是细粒度 PAT，GitHub 的 Pages API 不支持细粒度 token，

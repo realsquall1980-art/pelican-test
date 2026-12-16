@@ -74,5 +74,5 @@
 | 片尾《新闻发布会》：7×3 展墙、第 21 格空席位、推镜、闪光灯、最后一拍鹈鹕掠过 | ✅ 见 `docs/screenshots/t131.50.jpg`、`t134.90.jpg` |
 | 水印「自由之紫roy」每帧右上角 | ✅ |
 | 版权合规：只致敬公有领域风格；不复制参考仓库内容；第三方法律文件齐全 | ✅ `THIRD_PARTY_NOTICES.md` |
-| 公开仓库 + Release + 文档齐全 | ✅ 仓库 `realsquall1980-art/pelican-test`、Release v1.0.0（mp4/wav/contact-sheet/verify.txt）、Actions `verify` success |
+| 公开仓库 + Release + 文档齐全 | ✅ 仓库 `realsquall1980-art/pelican-test`、Release v1.0.0（mp4 / wav / contact-sheet.jpg / pelican-test.html / verify.txt）、Actions `verify` success |
 | GitHub Pages 在线预览 | ⚠️ 待仓库管理员在 Settings → Pages 点一次（细粒度 token 无 Pages API 权限）；预览页可本地 http 服务打开 |
