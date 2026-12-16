@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《鹈鹕测试》The Pelican Test — 一部用代码画出的艺术史</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #0c0b0a; color: #efe6d2; font-family: "Songti SC", "STSong", Georgia, "Times New Roman", serif; }
+  #app { min-height: 100%; display: flex; flex-direction: column; }
+  #stageWrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0; }
+  #stage { width: min(100vw, calc((100vh - 92px) * 16 / 9)); height: auto; display: block; background: #000; }
+  #bar { height: 92px; background: #11100e; border-top: 1px solid #2a2620; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 22px; box-sizing: border-box; }
+  #row { display: flex; align-items: center; gap: 14px; }
+  #play { font: 600 15px/1 "Songti SC", Georgia, serif; color: #1a1408; background: #e8d5a8; border: 0; border-radius: 999px; padding: 8px 18px; cursor: pointer; min-width: 88px; }
+  #play:hover { background: #f6e7c4; }
+  #seek { flex: 1; accent-color: #d9b23a; height: 20px; }
+  #clock { font: 500 14px Menlo, "SF Mono", "Courier New", monospace; color: #cfc4ac; min-width: 108px; text-align: right; }
+  #eraName { font: 500 14px "Songti SC", Georgia, serif; color: #9c917c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  kbd { font: 11px Menlo, monospace; background: #2a2620; color: #d8ccb2; border-radius: 4px; padding: 1px 6px; }
+  #hint { font: 12px "Songti SC", Georgia, serif; color: #6f6656; }
+  @media (max-width: 720px) { #hint { display: none; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stageWrap"><canvas id="stage" width="1920" height="1080"></canvas></div>
+  <div id="bar">
+    <div id="row">
+      <button id="play">▶ 播放</button>
+      <input id="seek" type="range" min="0" max="137" step="0.01" value="0">
+      <span id="clock">00:00.00</span>
+    </div>
+    <div id="row">
+      <span id="eraName">片头 · INTRO</span>
+      <span style="flex:1"></span>
+      <span id="hint"><kbd>空格</kbd> 播放/暂停 · <kbd>←</kbd><kbd>→</kbd> 逐秒</span>
+    </div>
+  </div>
+  <audio id="audio" src="audio/pelican-test.wav" preload="auto"></audio>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

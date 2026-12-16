@@ -1,0 +1,15 @@
+{
+  "name": "pelican-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《鹈鹕测试》The Pelican Test — a 137-second procedurally drawn film: one pelican rides a bicycle through 20 eras of art history.",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "audio": "node audio/score.mjs",
+    "frames": "/usr/bin/python3 tools/render_frames.py",
+    "encode": "bash tools/encode.sh",
+    "sheet": "/usr/bin/python3 tools/sheet.py docs/screenshots out/contact-sheet.jpg 5 384",
+    "verify": "node tools/verify.mjs"
+  }
+}

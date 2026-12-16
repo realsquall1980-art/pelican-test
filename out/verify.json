@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-16T18:29:08.823Z",
+  "ok": true,
+  "results": [
+    {
+      "name": "artifacts: 交付文件齐全",
+      "status": "PASS",
+      "detail": "28 files + 20 briefs OK"
+    },
+    {
+      "name": "mp4: 1920×1080 · 30fps · h264/yuv420p · aac 48k stereo · 137.0s",
+      "status": "PASS",
+      "detail": "dur=137s size=86980950B v=High aac@48000Hz/2ch"
+    },
+    {
+      "name": "mp4: 全片解码无错",
+      "status": "PASS",
+      "detail": "decode 4110 frames OK"
+    },
+    {
+      "name": "audio: 响度与真峰值（-20…-12 LUFS, TP ≤ 0 dBTP）",
+      "status": "PASS",
+      "detail": "I=-16.31 LUFS  TP=-0.53 dBTP  LRA=3.60 LU"
+    },
+    {
+      "name": "wav: 48kHz / 16-bit PCM / 立体声 / 137.0s / 无削波",
+      "status": "PASS",
+      "detail": "max_volume=-1.7 dBFS  dur=137s"
+    },
+    {
+      "name": "frames: out/frames 4110 张，大小正常",
+      "status": "PASS",
+      "detail": "4110 frames, min=23688B max=1093920B total=1872MB"
+    },
+    {
+      "name": "画面: 20 个时代中点帧非空且互不相同",
+      "status": "PASS",
+      "detail": "std range 24–72; 相邻最小差异 41.4"
+    },
+    {
+      "name": "确定性: 同一 t 渲染两次 SHA-256 相同",
+      "status": "PASS",
+      "detail": "3 frames × 2 runs identical (sha256)"
+    },
+    {
+      "name": "源码: 无网络请求 / 无 Math.random / 无第三方库",
+      "status": "PASS",
+      "detail": "12 个 JS 模块，0 外链 / 0 Math.random / 0 裸 import"
+    },
+    {
+      "name": "文案: 20 组中文字幕 + 20 组英文字幕 + 水印",
+      "status": "PASS",
+      "detail": "20 capZh + 20 capEn + watermark + title OK"
+    },
+    {
+      "name": "时间轴: 5 + 20×6 + 12 = 137 s；120 BPM 下每块 3 小节",
+      "status": "PASS",
+      "detail": "intro 0–5, eras 5–125 (20 × 6 s), outro 125–137"
+    },
+    {
+      "name": "许可证/合规文件: 无第三方代码声明 + 参考仓库未 fork",
+      "status": "PASS",
+      "detail": "LICENSE=MIT, THIRD_PARTY_NOTICES 说明参考方式"
+    },
+    {
+      "name": "文档: markdown 相对链接都存在",
+      "status": "PASS",
+      "detail": "10 relative links OK"
+    }
+  ]
+}

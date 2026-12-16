@@ -1,0 +1,7 @@
+# 生成物 / 大文件
+node_modules/
+out/frames/
+out/verify/
+out/shots/
+*.log
+.DS_Store

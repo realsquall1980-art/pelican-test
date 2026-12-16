@@ -1,0 +1,17 @@
+《鹈鹕测试》verify — 2026-12-16T18:29:08.822Z  (8.5 s)
+
+[PASS] artifacts: 交付文件齐全 — 28 files + 20 briefs OK
+[PASS] mp4: 1920×1080 · 30fps · h264/yuv420p · aac 48k stereo · 137.0s — dur=137s size=86980950B v=High aac@48000Hz/2ch
+[PASS] mp4: 全片解码无错 — decode 4110 frames OK
+[PASS] audio: 响度与真峰值（-20…-12 LUFS, TP ≤ 0 dBTP） — I=-16.31 LUFS  TP=-0.53 dBTP  LRA=3.60 LU
+[PASS] wav: 48kHz / 16-bit PCM / 立体声 / 137.0s / 无削波 — max_volume=-1.7 dBFS  dur=137s
+[PASS] frames: out/frames 4110 张，大小正常 — 4110 frames, min=23688B max=1093920B total=1872MB
+[PASS] 画面: 20 个时代中点帧非空且互不相同 — std range 24–72; 相邻最小差异 41.4
+[PASS] 确定性: 同一 t 渲染两次 SHA-256 相同 — 3 frames × 2 runs identical (sha256)
+[PASS] 源码: 无网络请求 / 无 Math.random / 无第三方库 — 12 个 JS 模块，0 外链 / 0 Math.random / 0 裸 import
+[PASS] 文案: 20 组中文字幕 + 20 组英文字幕 + 水印 — 20 capZh + 20 capEn + watermark + title OK
+[PASS] 时间轴: 5 + 20×6 + 12 = 137 s；120 BPM 下每块 3 小节 — intro 0–5, eras 5–125 (20 × 6 s), outro 125–137
+[PASS] 许可证/合规文件: 无第三方代码声明 + 参考仓库未 fork — LICENSE=MIT, THIRD_PARTY_NOTICES 说明参考方式
+[PASS] 文档: markdown 相对链接都存在 — 10 relative links OK
+
+TOTAL 13  PASS 13  FAIL 0  WARN 0
