@@ -1,0 +1,25 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release and upload assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          NOTES="docs/RELEASE_NOTES_${TAG}.md"
+          if [ -f "$NOTES" ]; then
+            gh release create "$TAG" out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg out/verify.txt               --title "《鹈鹕测试》The Pelican Test ${TAG}" --notes-file "$NOTES" ||             gh release upload "$TAG" out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg out/verify.txt --clobber
+          else
+            gh release create "$TAG" out/pelican-test.mp4 audio/pelican-test.wav out/contact-sheet.jpg out/verify.txt               --title "The Pelican Test ${TAG}" --generate-notes
+          fi
